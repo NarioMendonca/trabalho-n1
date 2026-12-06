@@ -6,6 +6,27 @@
     <string name="secao_manutencao">Bens e manutenção</string>
     <string name="secao_prestadores">Prestadores de serviço</string>
 
+    <string name="menu_bens">Meus bens</string>
+    <string name="titulo_bens">Meus bens</string>
+    <string name="titulo_novo_bem">Novo bem</string>
+    <string name="titulo_detalhe_bem">Detalhes do bem</string>
+    <string name="nenhum_bem">Nenhum bem cadastrado.</string>
+    <string name="novo_bem">Novo bem</string>
+    <string name="tipo_do_bem">Tipo do bem</string>
+    <string name="carro">Carro</string>
+    <string name="outro_bem">Outro bem</string>
+    <string name="placa">Placa</string>
+    <string name="placa_invalida">Placa inválida (ex.: ABC1D23 ou ABC-1234)</string>
+    <string name="placa_duplicada">Já existe um carro com esta placa</string>
+    <string name="quilometragem_atual">Quilometragem atual (km)</string>
+    <string name="nome_do_bem">Nome (ex.: Caixa d\'água, Ar-condicionado)</string>
+    <string name="local_do_bem">Local (ex.: Casa, Quarto)</string>
+    <string name="bem_salvo">Bem salvo</string>
+    <string name="detalhe_carro">Placa: %1$s\nQuilometragem atual: %2$s</string>
+    <string name="detalhe_bem_geral">Local: %1$s</string>
+    <string name="atualizar_quilometragem">Atualizar quilometragem</string>
+    <string name="quilometragem_menor_que_atual">A quilometragem não pode ser menor que a atual</string>
+
     <string name="salvar">Salvar</string>
     <string name="cancelar">Cancelar</string>
     <string name="campo_obrigatorio">Campo obrigatório</string>

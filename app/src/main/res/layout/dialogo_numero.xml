@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/espaco_extra"
+    android:paddingTop="@dimen/espaco_medio"
+    android:paddingEnd="@dimen/espaco_extra">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/campoValor"
+        style="@style/Campo">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/editValor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number" />
+    </com.google.android.material.textfield.TextInputLayout>
+</FrameLayout>
