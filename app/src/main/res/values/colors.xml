@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primaria">#1565C0</color>
+    <color name="sobre_primaria">#FFFFFF</color>
+    <color name="secundaria">#00897B</color>
+    <color name="sobre_secundaria">#FFFFFF</color>
+    <color name="fundo">#F5F5F5</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="texto_primario">#212121</color>
+    <color name="texto_secundario">#616161</color>
+    <color name="divisor">#E0E0E0</color>
+
+    <color name="status_vencida">#C62828</color>
+    <color name="status_proxima">#EF6C00</color>
+    <color name="status_em_dia">#2E7D32</color>
+
+    <color name="favorito">#FFB300</color>
+</resources>

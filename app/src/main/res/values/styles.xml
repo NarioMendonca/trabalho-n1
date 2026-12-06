@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Tela">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/margem_tela</item>
+        <item name="android:background">@color/fundo</item>
+    </style>
+
+    <style name="Texto">
+        <item name="android:textColor">@color/texto_primario</item>
+        <item name="android:textSize">@dimen/texto_corpo</item>
+    </style>
+    <style name="Texto.Titulo">
+        <item name="android:textSize">@dimen/texto_titulo</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Texto.Subtitulo">
+        <item name="android:textSize">@dimen/texto_subtitulo</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Texto.Legenda">
+        <item name="android:textSize">@dimen/texto_legenda</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+    </style>
+    <style name="Texto.Secao">
+        <item name="android:textSize">@dimen/texto_legenda</item>
+        <item name="android:textColor">@color/primaria</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:layout_marginTop">@dimen/espaco_grande</item>
+        <item name="android:layout_marginBottom">@dimen/espaco_medio</item>
+    </style>
+    <style name="Texto.Vazio">
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/espaco_extra</item>
+    </style>
+
+    <style name="Etiqueta">
+        <item name="android:textColor">@color/sobre_primaria</item>
+        <item name="android:textSize">@dimen/texto_legenda</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">@dimen/espaco_medio</item>
+        <item name="android:paddingEnd">@dimen/espaco_medio</item>
+        <item name="android:paddingTop">@dimen/espaco_minimo</item>
+        <item name="android:paddingBottom">@dimen/espaco_minimo</item>
+        <item name="android:background">@drawable/fundo_etiqueta</item>
+    </style>
+
+    <style name="Botao" parent="Widget.Material3.Button">
+        <item name="android:layout_marginTop">@dimen/espaco_pequeno</item>
+        <item name="android:layout_marginBottom">@dimen/espaco_pequeno</item>
+    </style>
+    <style name="BotaoSecundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_marginTop">@dimen/espaco_pequeno</item>
+        <item name="android:layout_marginBottom">@dimen/espaco_pequeno</item>
+    </style>
+    <style name="BotaoTexto" parent="Widget.Material3.Button.TextButton" />
+
+    <style name="Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/espaco_medio</item>
+    </style>
+
+    <style name="Cartao" parent="Widget.Material3.CardView.Outlined">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/espaco_medio</item>
+        <item name="cardCornerRadius">@dimen/raio_cartao</item>
+        <item name="cardBackgroundColor">@color/superficie</item>
+        <item name="strokeColor">@color/divisor</item>
+    </style>
+    <style name="CartaoConteudo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/espaco_grande</item>
+    </style>
+
+</resources>

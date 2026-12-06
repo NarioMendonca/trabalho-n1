@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="espaco_pequeno">4dp</dimen>
+    <dimen name="espaco_medio">8dp</dimen>
+    <dimen name="espaco_grande">16dp</dimen>
+    <dimen name="espaco_extra">24dp</dimen>
+    <dimen name="margem_tela">16dp</dimen>
+    <dimen name="raio_cartao">8dp</dimen>
+    <dimen name="raio_etiqueta">12dp</dimen>
+    <dimen name="espaco_minimo">2dp</dimen>
+
+    <dimen name="texto_titulo">22sp</dimen>
+    <dimen name="texto_subtitulo">17sp</dimen>
+    <dimen name="texto_corpo">15sp</dimen>
+    <dimen name="texto_legenda">13sp</dimen>
+</resources>

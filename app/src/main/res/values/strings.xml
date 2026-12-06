@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Manutenção em Dia</string>
+
+    <string name="inicio_subtitulo">Controle de manutenções e prestadores de serviço</string>
+    <string name="secao_manutencao">Bens e manutenção</string>
+    <string name="secao_prestadores">Prestadores de serviço</string>
+
+    <string name="salvar">Salvar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="campo_obrigatorio">Campo obrigatório</string>
+    <string name="valor_invalido">Valor inválido</string>
+</resources>
