@@ -1,5 +1,6 @@
 package dev.nario.manutencao.ui
 
+import android.app.DatePickerDialog
 import android.content.Context
 import android.view.View
 import android.widget.Toast
@@ -23,6 +24,16 @@ fun LocalDate.formatar(): String = format(FORMATO_DATA)
 fun formatarMoeda(valor: Double): String = NumberFormat.getCurrencyInstance(LOCALE_BR).format(valor)
 
 fun formatarKm(km: Int): String = NumberFormat.getIntegerInstance(LOCALE_BR).format(km) + " km"
+
+fun Context.escolherData(inicial: LocalDate, aoEscolher: (LocalDate) -> Unit) {
+    DatePickerDialog(
+        this,
+        { _, ano, mes, dia -> aoEscolher(LocalDate.of(ano, mes + 1, dia)) },
+        inicial.year,
+        inicial.monthValue - 1,
+        inicial.dayOfMonth
+    ).show()
+}
 
 fun Context.mostrarMensagem(texto: String) {
     Toast.makeText(this, texto, Toast.LENGTH_SHORT).show()

@@ -27,6 +27,25 @@
     <string name="atualizar_quilometragem">Atualizar quilometragem</string>
     <string name="quilometragem_menor_que_atual">A quilometragem não pode ser menor que a atual</string>
 
+    <string name="tarefas_de_manutencao">Tarefas de manutenção</string>
+    <string name="nenhuma_tarefa">Nenhuma tarefa cadastrada para este bem.</string>
+    <string name="nova_tarefa">Nova tarefa</string>
+    <string name="titulo_nova_tarefa">Nova tarefa de manutenção</string>
+    <string name="tarefa_do_bem">Bem: %1$s</string>
+    <string name="descricao_tarefa">Descrição (ex.: Troca de óleo)</string>
+    <string name="regra_periodicidade">Regra de periodicidade</string>
+    <string name="por_tempo">Por tempo</string>
+    <string name="por_quilometragem">Por quilometragem</string>
+    <string name="por_ambos">Por ambos (vale o que vencer primeiro)</string>
+    <string name="intervalo_meses">Intervalo em meses (ex.: 6)</string>
+    <string name="intervalo_km">Intervalo em km (ex.: 10000)</string>
+    <string name="ultima_realizacao">Última realização</string>
+    <string name="data">Data</string>
+    <string name="quilometragem_km">Quilometragem (km)</string>
+    <string name="km_ultima_invalida">Informe um valor entre 0 e %1$d km</string>
+    <string name="data_futura">A data não pode estar no futuro</string>
+    <string name="tarefa_salva">Tarefa salva</string>
+
     <string name="salvar">Salvar</string>
     <string name="cancelar">Cancelar</string>
     <string name="campo_obrigatorio">Campo obrigatório</string>

@@ -1,11 +1,13 @@
 package dev.nario.manutencao.ui.bens
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import dev.nario.manutencao.R
 import dev.nario.manutencao.data.BemRepositorio
+import dev.nario.manutencao.data.TarefaRepositorio
 import dev.nario.manutencao.databinding.ActivityBemDetalheBinding
 import dev.nario.manutencao.databinding.DialogoNumeroBinding
 import dev.nario.manutencao.model.Bem
@@ -16,12 +18,16 @@ import dev.nario.manutencao.ui.aplicarInsetsSistema
 import dev.nario.manutencao.ui.armazenamento
 import dev.nario.manutencao.ui.formatarKm
 import dev.nario.manutencao.ui.mostrarMensagem
+import dev.nario.manutencao.ui.tarefas.CadastroTarefaActivity
+import dev.nario.manutencao.ui.tarefas.TarefaAdapter
 
 class BemDetalheActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBemDetalheBinding
     private lateinit var bemRepositorio: BemRepositorio
+    private lateinit var tarefaRepositorio: TarefaRepositorio
     private lateinit var bemId: String
+    private val tarefaAdapter = TarefaAdapter { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,15 +38,26 @@ class BemDetalheActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         bemRepositorio = BemRepositorio(armazenamento)
+        tarefaRepositorio = TarefaRepositorio(armazenamento)
         bemId = intent.getStringExtra(EXTRA_BEM_ID) ?: run { finish(); return }
 
+        binding.listaTarefas.adapter = tarefaAdapter
         binding.botaoAtualizarKm.setOnClickListener { pedirNovaQuilometragem() }
+        binding.botaoNovaTarefa.setOnClickListener {
+            val intent = Intent(this, CadastroTarefaActivity::class.java)
+            intent.putExtra(CadastroTarefaActivity.EXTRA_BEM_ID, bemId)
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {
         super.onResume()
         val bem = bemRepositorio.buscar(bemId) ?: run { finish(); return }
         mostrarBem(bem)
+
+        val tarefas = tarefaRepositorio.listarPorBem(bemId)
+        tarefaAdapter.atualizar(tarefas)
+        binding.textoSemTarefas.visibility = if (tarefas.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun mostrarBem(bem: Bem) {

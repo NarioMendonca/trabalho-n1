@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Cartao"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout style="@style/CartaoConteudo">
+
+        <TextView
+            android:id="@+id/textoDescricao"
+            style="@style/Texto.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/textoPeriodicidade"
+            style="@style/Texto.Legenda"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/textoVencimento"
+            style="@style/Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_pequeno" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

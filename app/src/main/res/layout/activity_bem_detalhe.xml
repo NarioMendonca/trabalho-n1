@@ -23,4 +23,32 @@
         android:text="@string/atualizar_quilometragem"
         android:visibility="gone" />
 
+    <TextView
+        style="@style/Texto.Secao"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tarefas_de_manutencao" />
+
+    <TextView
+        android:id="@+id/textoSemTarefas"
+        style="@style/Texto.Vazio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/nenhuma_tarefa"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/listaTarefas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    <Button
+        android:id="@+id/botaoNovaTarefa"
+        style="@style/Botao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/nova_tarefa" />
+
 </LinearLayout>

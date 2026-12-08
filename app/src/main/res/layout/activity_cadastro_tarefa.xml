@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo">
+
+    <LinearLayout
+        style="@style/Tela"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/textoBem"
+            style="@style/Texto.Legenda"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/espaco_grande" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoDescricao"
+            style="@style/Campo"
+            android:hint="@string/descricao_tarefa">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editDescricao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <RadioGroup
+            android:id="@+id/grupoPeriodicidade"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checkedButton="@+id/opcaoTempo"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Texto.Secao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:text="@string/regra_periodicidade" />
+
+            <RadioButton
+                android:id="@+id/opcaoTempo"
+                style="@style/Texto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/por_tempo" />
+
+            <RadioButton
+                android:id="@+id/opcaoKm"
+                style="@style/Texto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/por_quilometragem" />
+
+            <RadioButton
+                android:id="@+id/opcaoAmbos"
+                style="@style/Texto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/por_ambos" />
+        </RadioGroup>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoMeses"
+            style="@style/Campo"
+            android:layout_marginTop="@dimen/espaco_medio"
+            android:hint="@string/intervalo_meses">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editMeses"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoKm"
+            style="@style/Campo"
+            android:hint="@string/intervalo_km">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editKm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            style="@style/Texto.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ultima_realizacao" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoDataUltima"
+            style="@style/Campo"
+            android:hint="@string/data">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editDataUltima"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoKmUltima"
+            style="@style/Campo"
+            android:hint="@string/quilometragem_km">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editKmUltima"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/botaoSalvar"
+            style="@style/Botao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/salvar" />
+
+    </LinearLayout>
+</ScrollView>

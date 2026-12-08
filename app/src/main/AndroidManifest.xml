@@ -19,6 +19,7 @@
         <activity android:name=".ui.bens.BensActivity" />
         <activity android:name=".ui.bens.CadastroBemActivity" />
         <activity android:name=".ui.bens.BemDetalheActivity" />
+        <activity android:name=".ui.tarefas.CadastroTarefaActivity" />
     </application>
 
 </manifest>
