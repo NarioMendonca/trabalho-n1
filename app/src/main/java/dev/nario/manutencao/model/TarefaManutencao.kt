@@ -34,4 +34,15 @@ data class TarefaManutencao(
             val base = quilometragemUltimaRealizacao ?: return null
             return base + intervalo
         }
+
+    fun comNovaRealizacao(data: LocalDate, quilometragem: Int?): TarefaManutencao {
+        // Usa a realização mais recente: registrar uma antiga não pode recuar o vencimento.
+        val novaData = maxOf(dataUltimaRealizacao, data)
+        val novaQuilometragem = when {
+            quilometragem == null -> quilometragemUltimaRealizacao
+            quilometragemUltimaRealizacao == null -> quilometragem
+            else -> maxOf(quilometragemUltimaRealizacao, quilometragem)
+        }
+        return copy(dataUltimaRealizacao = novaData, quilometragemUltimaRealizacao = novaQuilometragem)
+    }
 }
