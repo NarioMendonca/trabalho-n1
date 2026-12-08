@@ -20,6 +20,7 @@ import dev.nario.manutencao.ui.formatarKm
 import dev.nario.manutencao.ui.mostrarMensagem
 import dev.nario.manutencao.ui.tarefas.CadastroTarefaActivity
 import dev.nario.manutencao.ui.tarefas.TarefaAdapter
+import dev.nario.manutencao.ui.tarefas.TarefaDetalheActivity
 
 class BemDetalheActivity : AppCompatActivity() {
 
@@ -27,7 +28,11 @@ class BemDetalheActivity : AppCompatActivity() {
     private lateinit var bemRepositorio: BemRepositorio
     private lateinit var tarefaRepositorio: TarefaRepositorio
     private lateinit var bemId: String
-    private val tarefaAdapter = TarefaAdapter { }
+    private val tarefaAdapter = TarefaAdapter { tarefa ->
+        val intent = Intent(this, TarefaDetalheActivity::class.java)
+        intent.putExtra(TarefaDetalheActivity.EXTRA_TAREFA_ID, tarefa.id)
+        startActivity(intent)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

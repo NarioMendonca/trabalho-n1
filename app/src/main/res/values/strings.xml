@@ -46,6 +46,17 @@
     <string name="data_futura">A data não pode estar no futuro</string>
     <string name="tarefa_salva">Tarefa salva</string>
 
+    <string name="titulo_detalhe_tarefa">Tarefa de manutenção</string>
+    <string name="titulo_registrar_manutencao">Registrar manutenção</string>
+    <string name="registrar_manutencao">Registrar manutenção realizada</string>
+    <string name="ultima_realizacao_valor">Última realização: %1$s</string>
+    <string name="historico">Histórico de manutenções</string>
+    <string name="nenhuma_manutencao">Nenhuma manutenção registrada.</string>
+    <string name="total_gasto">Total gasto: %1$s</string>
+    <string name="custo">Custo (R$)</string>
+    <string name="prestador">Prestador do serviço</string>
+    <string name="observacao">Observação</string>
+
     <string name="salvar">Salvar</string>
     <string name="cancelar">Cancelar</string>
     <string name="campo_obrigatorio">Campo obrigatório</string>

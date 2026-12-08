@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo">
+
+    <LinearLayout
+        style="@style/Tela"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/textoTarefa"
+            style="@style/Texto.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/espaco_grande" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoData"
+            style="@style/Campo"
+            android:hint="@string/data">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoQuilometragem"
+            style="@style/Campo"
+            android:hint="@string/quilometragem_km">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editQuilometragem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoCusto"
+            style="@style/Campo"
+            android:hint="@string/custo">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editCusto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="0123456789.,"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoPrestador"
+            style="@style/Campo"
+            android:hint="@string/prestador">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editPrestador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoObservacao"
+            style="@style/Campo"
+            android:hint="@string/observacao">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editObservacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/botaoSalvar"
+            style="@style/Botao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/salvar" />
+
+    </LinearLayout>
+</ScrollView>
