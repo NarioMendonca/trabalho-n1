@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Tela">
+
+    <TextView
+        android:id="@+id/textoResumo"
+        style="@style/Texto.Legenda"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/espaco_medio" />
+
+    <TextView
+        android:id="@+id/textoVazio"
+        style="@style/Texto.Vazio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/painel_vazio"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+</LinearLayout>

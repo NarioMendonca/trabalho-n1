@@ -40,6 +40,13 @@
                 android:layout_height="wrap_content"
                 android:text="@string/menu_bens" />
 
+            <Button
+                android:id="@+id/botaoPainel"
+                style="@style/Botao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/menu_painel" />
+
         </LinearLayout>
 
         <TextView

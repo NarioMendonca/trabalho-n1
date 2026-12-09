@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import dev.nario.manutencao.databinding.ActivityMainBinding
 import dev.nario.manutencao.ui.bens.BensActivity
+import dev.nario.manutencao.ui.painel.PainelActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -23,6 +24,9 @@ class MainActivity : AppCompatActivity() {
     private fun configurarSecaoManutencao() {
         binding.botaoBens.setOnClickListener {
             startActivity(Intent(this, BensActivity::class.java))
+        }
+        binding.botaoPainel.setOnClickListener {
+            startActivity(Intent(this, PainelActivity::class.java))
         }
     }
 

@@ -57,6 +57,11 @@
     <string name="prestador">Prestador do serviço</string>
     <string name="observacao">Observação</string>
 
+    <string name="menu_painel">Painel de pendências</string>
+    <string name="titulo_painel">Painel de pendências</string>
+    <string name="painel_vazio">Nenhuma tarefa cadastrada. Cadastre bens e tarefas para acompanhar os vencimentos.</string>
+    <string name="resumo_painel">%1$d vencida(s) • %2$d próxima(s) • %3$d em dia</string>
+
     <string name="salvar">Salvar</string>
     <string name="cancelar">Cancelar</string>
     <string name="campo_obrigatorio">Campo obrigatório</string>
