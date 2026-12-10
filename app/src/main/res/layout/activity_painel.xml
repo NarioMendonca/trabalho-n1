@@ -25,4 +25,18 @@
         android:layout_weight="1"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
+    <Button
+        android:id="@+id/botaoGerarLembretes"
+        style="@style/Botao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/gerar_lembretes" />
+
+    <Button
+        android:id="@+id/botaoVerArquivo"
+        style="@style/BotaoSecundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ver_arquivo_lembretes" />
+
 </LinearLayout>

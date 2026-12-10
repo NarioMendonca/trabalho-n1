@@ -62,6 +62,15 @@
     <string name="painel_vazio">Nenhuma tarefa cadastrada. Cadastre bens e tarefas para acompanhar os vencimentos.</string>
     <string name="resumo_painel">%1$d vencida(s) • %2$d próxima(s) • %3$d em dia</string>
 
+    <string name="gerar_lembretes">Gerar lembretes</string>
+    <string name="ver_arquivo_lembretes">Ver arquivo de lembretes</string>
+    <string name="nenhum_lembrete">Nenhuma tarefa vencida ou próxima do vencimento.</string>
+    <string name="lembretes_enviados">%1$d lembrete(s) enviado(s)</string>
+    <string name="lembretes_canais">Canais: %1$s</string>
+    <string name="arquivo_lembretes_vazio">O arquivo de lembretes está vazio.</string>
+    <string name="limpar_arquivo">Limpar arquivo</string>
+    <string name="arquivo_limpo">Arquivo de lembretes apagado</string>
+
     <string name="salvar">Salvar</string>
     <string name="cancelar">Cancelar</string>
     <string name="campo_obrigatorio">Campo obrigatório</string>
