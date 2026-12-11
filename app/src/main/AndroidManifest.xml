@@ -23,6 +23,9 @@
         <activity android:name=".ui.tarefas.TarefaDetalheActivity" />
         <activity android:name=".ui.tarefas.RegistrarManutencaoActivity" />
         <activity android:name=".ui.painel.PainelActivity" />
+
+        <activity android:name=".ui.prestadores.PrestadoresActivity" />
+        <activity android:name=".ui.prestadores.CadastroPrestadorActivity" />
     </application>
 
 </manifest>

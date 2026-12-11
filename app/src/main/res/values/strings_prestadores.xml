@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prestador_digitos_coordenada" translatable="false">0123456789-.,</string>
+    <string name="prestador_digitos_decimal" translatable="false">0123456789.,</string>
+
+    <string name="prestadores_titulo">Prestadores</string>
+    <string name="prestadores_novo">Novo prestador</string>
+    <string name="prestadores_vazio">Nenhum prestador cadastrado.</string>
+    <string name="prestador_editar">Editar prestador</string>
+    <string name="prestador_nome">Nome</string>
+    <string name="prestador_categoria">Categoria</string>
+    <string name="prestador_telefone">Telefone</string>
+    <string name="prestador_secao_localizacao">Localização</string>
+    <string name="prestador_latitude">Latitude</string>
+    <string name="prestador_latitude_ajuda">Entre -90 e 90 (ex.: -3,7319)</string>
+    <string name="prestador_longitude">Longitude</string>
+    <string name="prestador_longitude_ajuda">Entre -180 e 180 (ex.: -38,5267)</string>
+    <string name="prestador_nota">Nota média</string>
+    <string name="prestador_nota_ajuda">De 0 a 5</string>
+    <string name="prestador_nota_formato">Nota %1$s</string>
+    <string name="prestador_salvo">Prestador salvo</string>
+    <string name="prestador_nao_encontrado">Prestador não encontrado</string>
+</resources>
