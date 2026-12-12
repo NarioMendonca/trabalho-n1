@@ -2,7 +2,6 @@ package dev.nario.manutencao.ui.prestadores
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.textfield.TextInputLayout
 import dev.nario.manutencao.R
 import dev.nario.manutencao.data.PrestadorRepositorio
 import dev.nario.manutencao.databinding.ActivityCadastroPrestadorBinding
@@ -99,9 +98,9 @@ class CadastroPrestadorActivity : AppCompatActivity() {
             valido = false
         }
 
-        val latitude = validarDecimal(binding.campoLatitude, -90.0..90.0)
-        val longitude = validarDecimal(binding.campoLongitude, -180.0..180.0)
-        val nota = validarDecimal(binding.campoNota, 0.0..5.0)
+        val latitude = binding.campoLatitude.lerNumero(-90.0..90.0)
+        val longitude = binding.campoLongitude.lerNumero(-180.0..180.0)
+        val nota = binding.campoNota.lerNumero(0.0..5.0)
 
         if (!valido || categoria == null || latitude == null || longitude == null || nota == null) return
         binding.botaoSalvar.isEnabled = false
@@ -118,16 +117,5 @@ class CadastroPrestadorActivity : AppCompatActivity() {
         repositorio.salvar(prestador)
         mostrarMensagem(getString(R.string.prestador_salvo))
         finish()
-    }
-
-    private fun validarDecimal(campo: TextInputLayout, faixa: ClosedFloatingPointRange<Double>): Double? {
-        val texto = campo.editText?.text?.toString().orEmpty()
-        val valor = lerDecimal(texto)
-        campo.error = when {
-            texto.isBlank() -> getString(R.string.campo_obrigatorio)
-            valor == null || valor !in faixa -> getString(R.string.valor_invalido)
-            else -> null
-        }
-        return if (campo.error == null) valor else null
     }
 }
