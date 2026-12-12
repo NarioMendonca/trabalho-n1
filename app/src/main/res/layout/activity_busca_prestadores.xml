@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo">
+
+    <LinearLayout
+        style="@style/Tela"
+        android:layout_height="wrap_content">
+
+        <TextView
+            style="@style/Texto.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/busca_secao_ponto" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoLatitude"
+            style="@style/Campo"
+            android:hint="@string/prestador_latitude">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputLatitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="@string/prestador_digitos_coordenada"
+                android:inputType="numberDecimal|numberSigned" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoLongitude"
+            style="@style/Campo"
+            android:hint="@string/prestador_longitude">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputLongitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="@string/prestador_digitos_coordenada"
+                android:inputType="numberDecimal|numberSigned" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoRaio"
+            style="@style/Campo"
+            android:hint="@string/busca_raio">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputRaio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="@string/prestador_digitos_decimal"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/botaoBuscar"
+            style="@style/Botao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/busca_botao" />
+
+        <TextView
+            style="@style/Texto.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/busca_secao_mapa" />
+
+        <dev.nario.manutencao.ui.prestadores.MapaSimuladoView
+            android:id="@+id/mapa"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/mapa_altura" />
+
+        <TextView
+            android:id="@+id/textoQuantidade"
+            style="@style/Texto.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/textoVazio"
+            style="@style/Texto.Vazio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/busca_vazio"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaResultados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

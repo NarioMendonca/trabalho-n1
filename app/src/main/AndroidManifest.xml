@@ -26,6 +26,7 @@
 
         <activity android:name=".ui.prestadores.PrestadoresActivity" />
         <activity android:name=".ui.prestadores.CadastroPrestadorActivity" />
+        <activity android:name=".ui.prestadores.BuscaPrestadoresActivity" />
     </application>
 
 </manifest>

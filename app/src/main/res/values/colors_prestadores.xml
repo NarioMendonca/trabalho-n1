@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mapa_fundo">@color/superficie</color>
+    <color name="mapa_grade">@color/divisor</color>
+    <color name="mapa_raio">@color/primaria</color>
+    <color name="mapa_area_raio">#1A1565C0</color>
+    <color name="mapa_centro">@color/primaria</color>
+    <color name="mapa_prestador">@color/secundaria</color>
+    <color name="mapa_texto">@color/texto_primario</color>
+    <color name="mapa_legenda">@color/texto_secundario</color>
+</resources>

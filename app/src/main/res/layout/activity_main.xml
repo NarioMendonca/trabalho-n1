@@ -68,6 +68,13 @@
                 android:layout_height="wrap_content"
                 android:text="@string/prestadores_titulo" />
 
+            <Button
+                android:id="@+id/botaoBuscaPrestadores"
+                style="@style/Botao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/busca_titulo" />
+
         </LinearLayout>
 
     </LinearLayout>

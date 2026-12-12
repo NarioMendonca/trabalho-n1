@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="mapa_altura">260dp</dimen>
+    <dimen name="mapa_margem">16dp</dimen>
+    <dimen name="mapa_ponto">5dp</dimen>
+    <dimen name="mapa_linha">2dp</dimen>
+    <dimen name="mapa_texto">12sp</dimen>
+</resources>
