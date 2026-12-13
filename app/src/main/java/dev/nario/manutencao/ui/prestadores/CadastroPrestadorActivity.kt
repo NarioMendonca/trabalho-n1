@@ -32,7 +32,7 @@ class CadastroPrestadorActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         repositorio = PrestadorRepositorio(armazenamento)
-        binding.inputCategoria.setSimpleItems(CategoriaPrestador.entries.map { it.rotulo }.toTypedArray())
+        carregarOpcoesCategoria()
 
         val id = intent.getStringExtra(EXTRA_PRESTADOR_ID)
         if (id != null) {
@@ -55,9 +55,18 @@ class CadastroPrestadorActivity : AppCompatActivity() {
         binding.botaoSalvar.setOnClickListener { salvar() }
     }
 
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        carregarOpcoesCategoria()
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+    private fun carregarOpcoesCategoria() {
+        binding.inputCategoria.setSimpleItems(CategoriaPrestador.entries.map { it.rotulo }.toTypedArray())
     }
 
     private fun preencherCampos(prestador: Prestador) {
