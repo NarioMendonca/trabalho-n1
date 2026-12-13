@@ -21,13 +21,23 @@
     <string name="prestador_salvo">Prestador salvo</string>
     <string name="prestador_nao_encontrado">Prestador não encontrado</string>
 
-    <string name="busca_titulo">Prestadores próximos</string>
+    <string name="busca_titulo">Buscar prestadores</string>
+    <string name="busca_inicio">Buscar prestadores próximos</string>
     <string name="busca_secao_ponto">Ponto de referência</string>
+    <string name="busca_secao_filtros">Filtros</string>
+    <string name="busca_nome">Nome contém</string>
+    <string name="busca_categoria_todas">Todas</string>
+    <string name="busca_nota_minima">Nota mínima (0 a 5)</string>
+    <string name="busca_opcional">Opcional</string>
     <string name="busca_raio">Raio (km)</string>
+    <string name="busca_raio_ajuda">Deixe vazio para buscar sem limite de distância</string>
+    <string name="busca_ordenar_por">Ordenar por</string>
+    <string name="busca_ordem_distancia">Distância</string>
+    <string name="busca_ordem_nota">Nota</string>
     <string name="busca_botao">Buscar</string>
     <string name="busca_secao_mapa">Mapa (simulado)</string>
     <string name="busca_quantidade_formato">Prestadores encontrados: %1$d</string>
-    <string name="busca_vazio">Nenhum prestador encontrado.</string>
+    <string name="busca_vazio">Nenhum prestador encontrado com esses filtros.</string>
     <string name="busca_distancia_formato">A %1$s do ponto</string>
     <string name="busca_detalhes_formato">%1$s · %2$s</string>
     <string name="contato_ligar">Ligar</string>
@@ -37,4 +47,5 @@
     <string name="mapa_descricao">Mapa simulado com o ponto informado e os prestadores encontrados</string>
     <string name="mapa_ponto_informado">Ponto</string>
     <string name="mapa_raio_formato">Raio: %1$s</string>
+    <string name="mapa_sem_raio">Sem limite de raio</string>
 </resources>

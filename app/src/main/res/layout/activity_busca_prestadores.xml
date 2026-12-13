@@ -41,10 +41,55 @@
                 android:inputType="numberDecimal|numberSigned" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView
+            style="@style/Texto.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/busca_secao_filtros" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoNome"
+            style="@style/Campo"
+            android:hint="@string/busca_nome">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputNome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoCategoria"
+            style="@style/CampoSelecaoPrestador"
+            android:hint="@string/prestador_categoria">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/inputCategoria"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoNotaMinima"
+            style="@style/Campo"
+            android:hint="@string/busca_nota_minima"
+            app:helperText="@string/busca_opcional">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputNotaMinima"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="@string/prestador_digitos_decimal"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/campoRaio"
             style="@style/Campo"
-            android:hint="@string/busca_raio">
+            android:hint="@string/busca_raio"
+            app:helperText="@string/busca_raio_ajuda">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/inputRaio"
@@ -53,6 +98,35 @@
                 android:digits="@string/prestador_digitos_decimal"
                 android:inputType="numberDecimal" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            style="@style/Texto.Legenda"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/busca_ordenar_por" />
+
+        <RadioGroup
+            android:id="@+id/grupoOrdenacao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checkedButton="@+id/opcaoDistancia"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/opcaoDistancia"
+                style="@style/Texto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/busca_ordem_distancia" />
+
+            <RadioButton
+                android:id="@+id/opcaoNota"
+                style="@style/Texto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/espaco_grande"
+                android:text="@string/busca_ordem_nota" />
+        </RadioGroup>
 
         <Button
             android:id="@+id/botaoBuscar"

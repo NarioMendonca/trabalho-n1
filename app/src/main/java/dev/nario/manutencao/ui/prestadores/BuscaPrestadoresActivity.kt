@@ -7,7 +7,10 @@ import androidx.core.view.isVisible
 import dev.nario.manutencao.R
 import dev.nario.manutencao.data.PrestadorRepositorio
 import dev.nario.manutencao.databinding.ActivityBuscaPrestadoresBinding
-import dev.nario.manutencao.logica.buscarPrestadoresProximos
+import dev.nario.manutencao.logica.FiltroBusca
+import dev.nario.manutencao.logica.OrdenacaoBusca
+import dev.nario.manutencao.logica.buscarPrestadores
+import dev.nario.manutencao.model.CategoriaPrestador
 import dev.nario.manutencao.ui.aplicarInsetsSistema
 import dev.nario.manutencao.ui.armazenamento
 
@@ -37,16 +40,26 @@ class BuscaPrestadoresActivity : AppCompatActivity() {
         repositorio = PrestadorRepositorio(armazenamento)
         binding.listaResultados.adapter = adapter
 
+        carregarOpcoesCategoria()
+
         if (savedInstanceState == null) {
             binding.inputLatitude.setText(LATITUDE_PADRAO)
             binding.inputLongitude.setText(LONGITUDE_PADRAO)
             binding.inputRaio.setText(RAIO_PADRAO_KM)
+            binding.inputCategoria.setText(getString(R.string.busca_categoria_todas), false)
         }
 
         binding.botaoBuscar.setOnClickListener {
             esconderTeclado()
             buscar()
         }
+        binding.grupoOrdenacao.setOnCheckedChangeListener { _, _ -> buscar() }
+        binding.inputCategoria.setOnItemClickListener { _, _, _, _ -> buscar() }
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        carregarOpcoesCategoria()
     }
 
     override fun onResume() {
@@ -59,18 +72,42 @@ class BuscaPrestadoresActivity : AppCompatActivity() {
         return true
     }
 
-    private fun buscar() {
-        val latitude = binding.campoLatitude.lerNumero(-90.0..90.0)
-        val longitude = binding.campoLongitude.lerNumero(-180.0..180.0)
-        val raioKm = binding.campoRaio.lerNumero(RAIO_MINIMO_KM..RAIO_MAXIMO_KM)
-        if (latitude == null || longitude == null || raioKm == null) return
+    private fun carregarOpcoesCategoria() {
+        val opcoes = listOf(getString(R.string.busca_categoria_todas)) + CategoriaPrestador.entries.map { it.rotulo }
+        binding.inputCategoria.setSimpleItems(opcoes.toTypedArray())
+    }
 
-        val resultados = buscarPrestadoresProximos(repositorio.listar(), latitude, longitude, raioKm)
+    private fun buscar() {
+        val filtro = lerFiltro() ?: return
+        val resultados = buscarPrestadores(repositorio.listar(), filtro)
 
         adapter.atualizar(resultados)
-        binding.mapa.exibir(latitude, longitude, raioKm, resultados)
+        binding.mapa.exibir(filtro.latitude, filtro.longitude, filtro.raioKm, resultados)
         binding.textoQuantidade.text = getString(R.string.busca_quantidade_formato, resultados.size)
         binding.textoVazio.isVisible = resultados.isEmpty()
+    }
+
+    private fun lerFiltro(): FiltroBusca? {
+        val latitude = binding.campoLatitude.lerNumero(-90.0..90.0)
+        val longitude = binding.campoLongitude.lerNumero(-180.0..180.0)
+        val notaMinima = binding.campoNotaMinima.lerNumero(0.0..5.0, obrigatorio = false)
+        val raioKm = binding.campoRaio.lerNumero(RAIO_MINIMO_KM..RAIO_MAXIMO_KM, obrigatorio = false)
+
+        val campos = listOf(binding.campoLatitude, binding.campoLongitude, binding.campoNotaMinima, binding.campoRaio)
+        if (campos.any { it.error != null } || latitude == null || longitude == null) return null
+
+        val textoCategoria = binding.inputCategoria.text.toString()
+        val ordenacao = if (binding.opcaoNota.isChecked) OrdenacaoBusca.NOTA else OrdenacaoBusca.DISTANCIA
+
+        return FiltroBusca(
+            latitude = latitude,
+            longitude = longitude,
+            raioKm = raioKm,
+            nome = binding.inputNome.text.toString(),
+            categoria = CategoriaPrestador.entries.find { it.rotulo == textoCategoria },
+            notaMinima = notaMinima,
+            ordenacao = ordenacao
+        )
     }
 
     private fun esconderTeclado() {

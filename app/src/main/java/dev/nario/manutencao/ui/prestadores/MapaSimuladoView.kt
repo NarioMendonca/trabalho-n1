@@ -9,6 +9,8 @@ import androidx.core.content.ContextCompat
 import dev.nario.manutencao.R
 import dev.nario.manutencao.logica.ResultadoBusca
 import dev.nario.manutencao.logica.projetarEmKm
+import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 
 class MapaSimuladoView @JvmOverloads constructor(
@@ -18,7 +20,7 @@ class MapaSimuladoView @JvmOverloads constructor(
 
     private var latitudeCentro = 0.0
     private var longitudeCentro = 0.0
-    private var raioKm = 1.0
+    private var raioKm: Double? = null
     private var resultados: List<ResultadoBusca> = emptyList()
 
     private val margem = resources.getDimension(R.dimen.mapa_margem)
@@ -53,7 +55,7 @@ class MapaSimuladoView @JvmOverloads constructor(
         contentDescription = context.getString(R.string.mapa_descricao)
     }
 
-    fun exibir(latitude: Double, longitude: Double, raioKm: Double, resultados: List<ResultadoBusca>) {
+    fun exibir(latitude: Double, longitude: Double, raioKm: Double?, resultados: List<ResultadoBusca>) {
         latitudeCentro = latitude
         longitudeCentro = longitude
         this.raioKm = raioKm
@@ -72,10 +74,14 @@ class MapaSimuladoView @JvmOverloads constructor(
         canvas.drawLine(0f, centroY, largura, centroY, pincelGrade)
         canvas.drawLine(centroX, 0f, centroX, altura, pincelGrade)
 
+        // Sem raio, a escala se ajusta ao prestador mais distante.
         val raioPx = (min(largura, altura) / 2 - margem).coerceAtLeast(raioPonto)
-        val pixelsPorKm = raioPx / raioKm
-        canvas.drawCircle(centroX, centroY, raioPx, pincelAreaRaio)
-        canvas.drawCircle(centroX, centroY, raioPx, pincelRaio)
+        val raio = raioKm
+        val pixelsPorKm = raioPx / (raio ?: distanciaMaisDistanteKm())
+        if (raio != null) {
+            canvas.drawCircle(centroX, centroY, raioPx, pincelAreaRaio)
+            canvas.drawCircle(centroX, centroY, raioPx, pincelRaio)
+        }
 
         for (resultado in resultados) {
             val prestador = resultado.prestador
@@ -93,12 +99,24 @@ class MapaSimuladoView @JvmOverloads constructor(
             centroY - raioPonto * 2,
             pincelLegenda
         )
-        canvas.drawText(
-            context.getString(R.string.mapa_raio_formato, formatarDistancia(raioKm)),
-            margem / 2,
-            altura - margem / 2,
-            pincelLegenda
-        )
+        val legenda = if (raio != null) {
+            context.getString(R.string.mapa_raio_formato, formatarDistancia(raio))
+        } else {
+            context.getString(R.string.mapa_sem_raio)
+        }
+        canvas.drawText(legenda, margem / 2, altura - margem / 2, pincelLegenda)
+    }
+
+    private fun distanciaMaisDistanteKm(): Double {
+        var maior = 1.0
+        for (resultado in resultados) {
+            val ponto = projetarEmKm(
+                latitudeCentro, longitudeCentro,
+                resultado.prestador.latitude, resultado.prestador.longitude
+            )
+            maior = max(maior, hypot(ponto.lesteKm, ponto.norteKm))
+        }
+        return maior
     }
 
     private fun cor(id: Int): Int = ContextCompat.getColor(context, id)
