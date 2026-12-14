@@ -7,4 +7,10 @@
         <item name="android:layout_marginBottom">@dimen/espaco_medio</item>
     </style>
 
+    <style name="BotaoFavorito" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="iconTint">@color/favorito</item>
+    </style>
+
 </resources>

@@ -8,15 +8,18 @@ import dev.nario.manutencao.databinding.ItemPrestadorBinding
 import dev.nario.manutencao.model.Prestador
 
 class PrestadorAdapter(
-    private val aoClicar: (Prestador) -> Unit
+    private val aoClicar: (Prestador) -> Unit,
+    private val aoAlternarFavorito: (Prestador) -> Unit
 ) : RecyclerView.Adapter<PrestadorAdapter.ViewHolder>() {
 
     private var prestadores: List<Prestador> = emptyList()
+    private var idsFavoritos: Set<String> = emptySet()
 
     class ViewHolder(val binding: ItemPrestadorBinding) : RecyclerView.ViewHolder(binding.root)
 
-    fun atualizar(novaLista: List<Prestador>) {
+    fun atualizar(novaLista: List<Prestador>, favoritos: Set<String>) {
         prestadores = novaLista
+        idsFavoritos = favoritos
         notifyDataSetChanged()
     }
 
@@ -35,6 +38,8 @@ class PrestadorAdapter(
             textoCategoria.text = prestador.categoria.rotulo
             textoTelefone.text = prestador.telefone
             textoNota.text = contexto.getString(R.string.prestador_nota_formato, formatarNota(prestador.notaMedia))
+            botaoFavorito.mostrarFavorito(prestador.id in idsFavoritos)
+            botaoFavorito.setOnClickListener { aoAlternarFavorito(prestador) }
             root.setOnClickListener { aoClicar(prestador) }
         }
     }

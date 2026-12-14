@@ -48,4 +48,17 @@
     <string name="mapa_ponto_informado">Ponto</string>
     <string name="mapa_raio_formato">Raio: %1$s</string>
     <string name="mapa_sem_raio">Sem limite de raio</string>
+
+    <string name="favoritos_titulo">Favoritos</string>
+    <string name="favoritos_vazio">Nenhum prestador favorito. Toque na estrela de um prestador para favoritá-lo.</string>
+    <string name="favoritos_favoritar">Favoritar</string>
+    <string name="favoritos_desfavoritar">Remover dos favoritos</string>
+    <string name="favoritos_desfazer">Desfazer</string>
+    <string name="favoritos_desfazer_ultima">Desfazer última ação</string>
+    <string name="favoritos_nada_para_desfazer">Não há ação para desfazer</string>
+    <string name="favoritos_prestador_desconhecido">Prestador</string>
+    <string name="favorito_adicionado">%1$s adicionado aos favoritos</string>
+    <string name="favorito_removido">%1$s removido dos favoritos</string>
+    <string name="favoritos_desfeito_favoritar">Desfeito: %1$s saiu dos favoritos</string>
+    <string name="favoritos_desfeito_desfavoritar">Desfeito: %1$s voltou aos favoritos</string>
 </resources>

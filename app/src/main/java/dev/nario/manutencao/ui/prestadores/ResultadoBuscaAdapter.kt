@@ -6,15 +6,20 @@ import androidx.recyclerview.widget.RecyclerView
 import dev.nario.manutencao.R
 import dev.nario.manutencao.databinding.ItemResultadoPrestadorBinding
 import dev.nario.manutencao.logica.ResultadoBusca
+import dev.nario.manutencao.model.Prestador
 
-class ResultadoBuscaAdapter : RecyclerView.Adapter<ResultadoBuscaAdapter.ViewHolder>() {
+class ResultadoBuscaAdapter(
+    private val aoAlternarFavorito: (Prestador) -> Unit
+) : RecyclerView.Adapter<ResultadoBuscaAdapter.ViewHolder>() {
 
     private var resultados: List<ResultadoBusca> = emptyList()
+    private var idsFavoritos: Set<String> = emptySet()
 
     class ViewHolder(val binding: ItemResultadoPrestadorBinding) : RecyclerView.ViewHolder(binding.root)
 
-    fun atualizar(novaLista: List<ResultadoBusca>) {
+    fun atualizar(novaLista: List<ResultadoBusca>, favoritos: Set<String>) {
         resultados = novaLista
+        idsFavoritos = favoritos
         notifyDataSetChanged()
     }
 
@@ -41,6 +46,8 @@ class ResultadoBuscaAdapter : RecyclerView.Adapter<ResultadoBuscaAdapter.ViewHol
             botaoLigar.setOnClickListener { contexto.ligarPara(prestador) }
             botaoWhatsApp.setOnClickListener { contexto.abrirWhatsApp(prestador) }
             botaoMapa.setOnClickListener { contexto.abrirNoMapa(prestador) }
+            botaoFavorito.mostrarFavorito(prestador.id in idsFavoritos)
+            botaoFavorito.setOnClickListener { aoAlternarFavorito(prestador) }
         }
     }
 }

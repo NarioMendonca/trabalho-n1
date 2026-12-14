@@ -5,6 +5,7 @@ import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import dev.nario.manutencao.R
+import dev.nario.manutencao.data.FavoritosRepositorio
 import dev.nario.manutencao.data.PrestadorRepositorio
 import dev.nario.manutencao.databinding.ActivityBuscaPrestadoresBinding
 import dev.nario.manutencao.logica.FiltroBusca
@@ -27,7 +28,10 @@ class BuscaPrestadoresActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBuscaPrestadoresBinding
     private lateinit var repositorio: PrestadorRepositorio
-    private val adapter = ResultadoBuscaAdapter()
+    private lateinit var favoritos: FavoritosRepositorio
+    private val adapter = ResultadoBuscaAdapter(
+        aoAlternarFavorito = { alternarFavorito(binding.root, favoritos, it) { buscar() } }
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +42,7 @@ class BuscaPrestadoresActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         repositorio = PrestadorRepositorio(armazenamento)
+        favoritos = FavoritosRepositorio(armazenamento)
         binding.listaResultados.adapter = adapter
 
         carregarOpcoesCategoria()
@@ -81,7 +86,7 @@ class BuscaPrestadoresActivity : AppCompatActivity() {
         val filtro = lerFiltro() ?: return
         val resultados = buscarPrestadores(repositorio.listar(), filtro)
 
-        adapter.atualizar(resultados)
+        adapter.atualizar(resultados, favoritos.listarIds().toSet())
         binding.mapa.exibir(filtro.latitude, filtro.longitude, filtro.raioKm, resultados)
         binding.textoQuantidade.text = getString(R.string.busca_quantidade_formato, resultados.size)
         binding.textoVazio.isVisible = resultados.isEmpty()

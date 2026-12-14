@@ -1,6 +1,7 @@
 package dev.nario.manutencao.data
 
 import dev.nario.manutencao.model.AcaoFavorito
+import dev.nario.manutencao.ui.prestadores.ehUltimaAcao
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -104,5 +105,19 @@ class FavoritosRepositorioTest {
         assertEquals(listOf("a", "b"), outraInstancia.listarIds())
         assertEquals(AcaoFavorito("b", favoritou = true), outraInstancia.desfazerUltima())
         assertEquals(listOf("a"), favoritos.listarIds())
+    }
+
+    @Test
+    fun `desfazer do snackbar nao age se a acao ja foi desfeita pelo botao`() {
+        favoritos.alternar("b")
+        favoritos.alternar("a")
+        val acaoDoSnackbar = AcaoFavorito("a", true)
+        val tamanho = favoritos.historico().size
+        assertTrue(ehUltimaAcao(favoritos.historico(), acaoDoSnackbar, tamanho))
+
+        favoritos.desfazerUltima()
+
+        assertFalse(ehUltimaAcao(favoritos.historico(), acaoDoSnackbar, tamanho))
+        assertTrue(favoritos.ehFavorito("b"))
     }
 }

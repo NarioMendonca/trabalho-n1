@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import dev.nario.manutencao.R
+import dev.nario.manutencao.data.FavoritosRepositorio
 import dev.nario.manutencao.data.PrestadorRepositorio
 import dev.nario.manutencao.databinding.ActivityPrestadoresBinding
 import dev.nario.manutencao.model.Prestador
@@ -15,7 +16,11 @@ class PrestadoresActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityPrestadoresBinding
     private lateinit var repositorio: PrestadorRepositorio
-    private val adapter = PrestadorAdapter(aoClicar = { abrirCadastro(it) })
+    private lateinit var favoritos: FavoritosRepositorio
+    private val adapter = PrestadorAdapter(
+        aoClicar = { abrirCadastro(it) },
+        aoAlternarFavorito = { alternarFavorito(binding.root, favoritos, it) { carregarLista() } }
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +31,7 @@ class PrestadoresActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         repositorio = PrestadorRepositorio(armazenamento)
+        favoritos = FavoritosRepositorio(armazenamento)
         binding.listaPrestadores.adapter = adapter
         binding.botaoNovo.setOnClickListener { abrirCadastro(null) }
     }
@@ -42,7 +48,7 @@ class PrestadoresActivity : AppCompatActivity() {
 
     private fun carregarLista() {
         val prestadores = repositorio.listar().sortedBy { it.nome.lowercase() }
-        adapter.atualizar(prestadores)
+        adapter.atualizar(prestadores, favoritos.listarIds().toSet())
         binding.textoVazio.isVisible = prestadores.isEmpty()
     }
 
