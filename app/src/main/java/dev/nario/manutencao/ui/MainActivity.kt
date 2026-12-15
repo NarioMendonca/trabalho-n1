@@ -7,6 +7,7 @@ import dev.nario.manutencao.databinding.ActivityMainBinding
 import dev.nario.manutencao.ui.bens.BensActivity
 import dev.nario.manutencao.ui.painel.PainelActivity
 import dev.nario.manutencao.ui.prestadores.BuscaPrestadoresActivity
+import dev.nario.manutencao.ui.prestadores.FavoritosActivity
 import dev.nario.manutencao.ui.prestadores.PrestadoresActivity
 
 class MainActivity : AppCompatActivity() {
@@ -38,6 +39,9 @@ class MainActivity : AppCompatActivity() {
         }
         binding.botaoBuscaPrestadores.setOnClickListener {
             startActivity(Intent(this, BuscaPrestadoresActivity::class.java))
+        }
+        binding.botaoFavoritos.setOnClickListener {
+            startActivity(Intent(this, FavoritosActivity::class.java))
         }
     }
 }
