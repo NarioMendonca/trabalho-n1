@@ -10,6 +10,7 @@ Trabalho da disciplina de **Padrões de Projeto**. O app foi construído primeir
 |---|---|---|
 | **Strategy** | `logica/OrdenacaoStrategy.kt` (`OrdenacaoStrategy`, `OrdenacaoPorDistanciaStrategy`, `OrdenacaoPorNotaStrategy`), usado por `buscarPrestadores` | A busca (RF08) escolhia a ordenação com um `enum` e um `when`, e cada critério novo obrigava a mexer na função de busca. Agora a tela escolhe o algoritmo, e um critério novo é só mais uma implementação. |
 | **Factory** | `logica/lembretes/CanalLembreteFactory.kt`, usado por `PainelActivity` | O painel (RF05) instanciava as classes concretas dos canais e montava o caminho de `lembretes.txt`, que o botão "Ver arquivo" também usava. Agora a tela só conhece a interface `CanalLembrete`, e os canais e o arquivo são definidos num só lugar. |
+| **Facade** | `logica/RegistroManutencaoFacade.kt`, usado por `RegistrarManutencaoActivity` | Registrar uma manutenção (RF03) mexe em três repositórios e aplica duas regras: recalcular o vencimento e atualizar o km do carro. Tudo isso ficava dentro da Activity, sem como testar. Agora a tela faz uma única chamada, e a regra tem testes JUnit. |
 
 ## Tecnologias
 
@@ -46,7 +47,7 @@ app/src/main/java/dev/nario/manutencao/
 │                 StatusTarefa, Prestador, CategoriaPrestador, DadosFavoritos)
 ├── data/         ArmazenamentoJson + um repositório por arquivo JSON
 ├── logica/       regras sem dependência de tela: painel, lembretes, Haversine, busca, contato,
-│                 OrdenacaoStrategy
+│                 OrdenacaoStrategy e RegistroManutencaoFacade
 │   └── lembretes/  Lembrete, CanalLembrete, CanalConsole, CanalArquivoTexto, CanalLembreteFactory
 └── ui/           Activities e adapters
     ├── MainActivity      menu inicial
@@ -66,7 +67,7 @@ app/src/test/     testes JUnit
 |---|---|---|
 | RF01 | Cadastro de bens: carro (placa e km atual) ou outro bem (nome e local) | `model/Bem.kt`, `data/BemRepositorio.kt`, `ui/bens/*` |
 | RF02 | Tarefas com periodicidade por tempo, por km ou por ambos | `model/TarefaManutencao.kt`, `data/TarefaRepositorio.kt`, `ui/tarefas/CadastroTarefaActivity.kt` |
-| RF03 | Registro de manutenção realizada e recálculo do vencimento | `model/ManutencaoRealizada.kt`, `ui/tarefas/RegistrarManutencaoActivity.kt`, `TarefaManutencao.comNovaRealizacao` |
+| RF03 | Registro de manutenção realizada e recálculo do vencimento | `model/ManutencaoRealizada.kt`, `logica/RegistroManutencaoFacade.kt`, `ui/tarefas/RegistrarManutencaoActivity.kt`, `TarefaManutencao.comNovaRealizacao` |
 | RF04 | Painel ordenado por urgência (VENCIDA, PRÓXIMA, EM DIA) | `logica/PainelPendencias.kt`, `ui/painel/PainelActivity.kt` |
 | RF05 | Lembretes por 2 canais: console (Logcat) e arquivo de texto | `logica/lembretes/*` (canais criados em `CanalLembreteFactory`), `ui/painel/PainelActivity.kt` |
 | RF06 | Cadastro de prestadores | `model/Prestador.kt`, `data/PrestadorRepositorio.kt`, `ui/prestadores/CadastroPrestadorActivity.kt` |

@@ -4,13 +4,10 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import dev.nario.manutencao.R
-import dev.nario.manutencao.data.BemRepositorio
-import dev.nario.manutencao.data.ManutencaoRepositorio
-import dev.nario.manutencao.data.TarefaRepositorio
 import dev.nario.manutencao.databinding.ActivityRegistrarManutencaoBinding
+import dev.nario.manutencao.logica.RegistroManutencaoFacade
 import dev.nario.manutencao.model.Bem
 import dev.nario.manutencao.model.Carro
-import dev.nario.manutencao.model.ManutencaoRealizada
 import dev.nario.manutencao.model.TarefaManutencao
 import dev.nario.manutencao.model.nomeExibicao
 import dev.nario.manutencao.ui.aplicarInsetsSistema
@@ -19,11 +16,11 @@ import dev.nario.manutencao.ui.escolherData
 import dev.nario.manutencao.ui.formatar
 import dev.nario.manutencao.ui.mostrarMensagem
 import java.time.LocalDate
-import java.util.UUID
 
 class RegistrarManutencaoActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegistrarManutencaoBinding
+    private val registro by lazy { RegistroManutencaoFacade(armazenamento) }
     private lateinit var tarefa: TarefaManutencao
     private var bem: Bem? = null
     private var data: LocalDate = LocalDate.now()
@@ -37,8 +34,8 @@ class RegistrarManutencaoActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         val tarefaId = intent.getStringExtra(EXTRA_TAREFA_ID)
-        tarefa = tarefaId?.let { TarefaRepositorio(armazenamento).buscar(it) } ?: run { finish(); return }
-        bem = BemRepositorio(armazenamento).buscar(tarefa.bemId)
+        tarefa = tarefaId?.let { registro.buscarTarefa(it) } ?: run { finish(); return }
+        bem = registro.buscarBem(tarefa)
         binding.textoTarefa.text = "${tarefa.descricao} — ${bem?.nomeExibicao.orEmpty()}"
 
         val carro = bem as? Carro
@@ -91,24 +88,7 @@ class RegistrarManutencaoActivity : AppCompatActivity() {
         if (!valido) return
         binding.botaoSalvar.isEnabled = false
 
-        val manutencao = ManutencaoRealizada(
-            id = UUID.randomUUID().toString(),
-            tarefaId = tarefa.id,
-            data = data,
-            quilometragem = quilometragem,
-            custo = custo!!,
-            prestador = prestador,
-            observacao = observacao
-        )
-        ManutencaoRepositorio(armazenamento).adicionar(manutencao)
-
-        val tarefaAtualizada = tarefa.comNovaRealizacao(data, quilometragem)
-        TarefaRepositorio(armazenamento).salvar(tarefaAtualizada)
-
-        if (carro != null && quilometragem != null && quilometragem > carro.quilometragemAtual) {
-            BemRepositorio(armazenamento).salvar(carro.copy(quilometragemAtual = quilometragem))
-        }
-
+        val tarefaAtualizada = registro.registrar(tarefa, data, quilometragem, custo!!, prestador, observacao)
         mostrarMensagem(descreverProximoVencimento(tarefaAtualizada))
         finish()
     }
