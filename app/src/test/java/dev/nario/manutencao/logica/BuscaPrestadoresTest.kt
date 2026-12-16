@@ -38,7 +38,7 @@ class BuscaPrestadoresTest {
         nome: String = "",
         categoria: CategoriaPrestador? = null,
         notaMinima: Double? = null,
-        ordenacao: OrdenacaoBusca = OrdenacaoBusca.DISTANCIA
+        ordenacao: OrdenacaoStrategy = OrdenacaoPorDistanciaStrategy
     ) = FiltroBusca(0.0, 0.0, raioKm, nome, categoria, notaMinima, ordenacao)
 
     @Test
@@ -86,14 +86,14 @@ class BuscaPrestadoresTest {
 
     @Test
     fun `ordena por nota da maior para a menor`() {
-        val resultados = buscarPrestadores(todos, filtro(ordenacao = OrdenacaoBusca.NOTA))
+        val resultados = buscarPrestadores(todos, filtro(ordenacao = OrdenacaoPorNotaStrategy))
         assertEquals(listOf("ana", "maria", "jose", "joao"), ids(resultados))
     }
 
     @Test
     fun `empate de nota fica com o mais proximo primeiro`() {
         val pertoNota5 = prestador("perto", "Perto", CategoriaPrestador.OUTRO, 0.01, 5.0)
-        val resultados = buscarPrestadores(listOf(ana, pertoNota5), filtro(ordenacao = OrdenacaoBusca.NOTA))
+        val resultados = buscarPrestadores(listOf(ana, pertoNota5), filtro(ordenacao = OrdenacaoPorNotaStrategy))
         assertEquals(listOf("perto", "ana"), ids(resultados))
     }
 

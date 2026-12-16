@@ -2,7 +2,13 @@
 
 App Android, escrito em Kotlin, para controlar a manutenção de bens (carro, casa, caixa d'água, ar-condicionado...) e encontrar prestadores de serviço por perto.
 
-Trabalho da disciplina de **Padrões de Projeto**. O app foi construído de forma direta, **sem padrões GoF aplicados de propósito**, para que os padrões sejam escolhidos e aplicados depois.
+Trabalho da disciplina de **Padrões de Projeto**. O app foi construído primeiro de forma direta; depois, padrões GoF foram aplicados onde resolviam um problema real do código.
+
+## Padrões de projeto
+
+| Padrão | Onde | Problema que resolve |
+|---|---|---|
+| **Strategy** | `logica/OrdenacaoStrategy.kt` (`OrdenacaoStrategy`, `OrdenacaoPorDistanciaStrategy`, `OrdenacaoPorNotaStrategy`), usado por `buscarPrestadores` | A busca (RF08) escolhia a ordenação com um `enum` e um `when`, e cada critério novo obrigava a mexer na função de busca. Agora a tela escolhe o algoritmo, e um critério novo é só mais uma implementação. |
 
 ## Tecnologias
 
@@ -38,7 +44,8 @@ app/src/main/java/dev/nario/manutencao/
 ├── model/        classes de dados (Bem, Carro, BemGeral, TarefaManutencao, ManutencaoRealizada,
 │                 StatusTarefa, Prestador, CategoriaPrestador, DadosFavoritos)
 ├── data/         ArmazenamentoJson + um repositório por arquivo JSON
-├── logica/       regras sem dependência de tela: painel, lembretes, Haversine, busca, contato
+├── logica/       regras sem dependência de tela: painel, lembretes, Haversine, busca, contato,
+│                 OrdenacaoStrategy
 │   └── lembretes/  Lembrete, CanalLembrete, CanalConsole, CanalArquivoTexto
 └── ui/           Activities e adapters
     ├── MainActivity      menu inicial
@@ -63,7 +70,7 @@ app/src/test/     testes JUnit
 | RF05 | Lembretes por 2 canais: console (Logcat) e arquivo de texto | `logica/lembretes/*`, `PainelActivity.canaisDeLembrete()` |
 | RF06 | Cadastro de prestadores | `model/Prestador.kt`, `data/PrestadorRepositorio.kt`, `ui/prestadores/CadastroPrestadorActivity.kt` |
 | RF07 | Prestadores próximos a um ponto (Haversine), contato por telefone ou WhatsApp e mapa simulado | `logica/Geo.kt`, `logica/Contato.kt`, `ui/prestadores/BuscaPrestadoresActivity.kt`, `MapaSimuladoView.kt` |
-| RF08 | Busca com filtros combinados e ordenação por distância ou nota | `logica/BuscaPrestadores.kt` |
+| RF08 | Busca com filtros combinados e ordenação por distância ou nota | `logica/BuscaPrestadores.kt`, `logica/OrdenacaoStrategy.kt` |
 | RF09 | Favoritar, desfavoritar, listar favoritos e desfazer a última ação | `model/Favoritos.kt`, `data/FavoritosRepositorio.kt`, `ui/prestadores/FavoritosActivity.kt` |
 
 Cada RF foi registrado em um commit próprio (`git log --oneline`).

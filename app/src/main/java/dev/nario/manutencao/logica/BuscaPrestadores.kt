@@ -3,11 +3,6 @@ package dev.nario.manutencao.logica
 import dev.nario.manutencao.model.CategoriaPrestador
 import dev.nario.manutencao.model.Prestador
 
-enum class OrdenacaoBusca {
-    DISTANCIA,
-    NOTA
-}
-
 data class FiltroBusca(
     val latitude: Double,
     val longitude: Double,
@@ -15,7 +10,7 @@ data class FiltroBusca(
     val nome: String = "",
     val categoria: CategoriaPrestador? = null,
     val notaMinima: Double? = null,
-    val ordenacao: OrdenacaoBusca = OrdenacaoBusca.DISTANCIA
+    val ordenacao: OrdenacaoStrategy = OrdenacaoPorDistanciaStrategy
 )
 
 data class ResultadoBusca(val prestador: Prestador, val distanciaKm: Double)
@@ -30,10 +25,5 @@ fun buscarPrestadores(prestadores: List<Prestador>, filtro: FiltroBusca): List<R
         .filter { filtro.notaMinima == null || it.prestador.notaMedia >= filtro.notaMinima }
         .filter { filtro.raioKm == null || it.distanciaKm <= filtro.raioKm }
 
-    return when (filtro.ordenacao) {
-        OrdenacaoBusca.DISTANCIA -> resultados.sortedBy { it.distanciaKm }
-        OrdenacaoBusca.NOTA -> resultados.sortedWith(
-            compareByDescending<ResultadoBusca> { it.prestador.notaMedia }.thenBy { it.distanciaKm }
-        )
-    }
+    return filtro.ordenacao.ordenar(resultados)
 }

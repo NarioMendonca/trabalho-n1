@@ -9,7 +9,8 @@ import dev.nario.manutencao.data.FavoritosRepositorio
 import dev.nario.manutencao.data.PrestadorRepositorio
 import dev.nario.manutencao.databinding.ActivityBuscaPrestadoresBinding
 import dev.nario.manutencao.logica.FiltroBusca
-import dev.nario.manutencao.logica.OrdenacaoBusca
+import dev.nario.manutencao.logica.OrdenacaoPorDistanciaStrategy
+import dev.nario.manutencao.logica.OrdenacaoPorNotaStrategy
 import dev.nario.manutencao.logica.buscarPrestadores
 import dev.nario.manutencao.model.CategoriaPrestador
 import dev.nario.manutencao.ui.aplicarInsetsSistema
@@ -102,7 +103,7 @@ class BuscaPrestadoresActivity : AppCompatActivity() {
         if (campos.any { it.error != null } || latitude == null || longitude == null) return null
 
         val textoCategoria = binding.inputCategoria.text.toString()
-        val ordenacao = if (binding.opcaoNota.isChecked) OrdenacaoBusca.NOTA else OrdenacaoBusca.DISTANCIA
+        val ordenacao = if (binding.opcaoNota.isChecked) OrdenacaoPorNotaStrategy else OrdenacaoPorDistanciaStrategy
 
         return FiltroBusca(
             latitude = latitude,
