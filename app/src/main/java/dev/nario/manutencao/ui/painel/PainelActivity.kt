@@ -10,9 +10,7 @@ import dev.nario.manutencao.data.BemRepositorio
 import dev.nario.manutencao.data.TarefaRepositorio
 import dev.nario.manutencao.databinding.ActivityPainelBinding
 import dev.nario.manutencao.logica.Pendencia
-import dev.nario.manutencao.logica.lembretes.CanalArquivoTexto
-import dev.nario.manutencao.logica.lembretes.CanalConsole
-import dev.nario.manutencao.logica.lembretes.CanalLembrete
+import dev.nario.manutencao.logica.lembretes.CanalLembreteFactory
 import dev.nario.manutencao.logica.lembretes.enviarLembretes
 import dev.nario.manutencao.logica.lembretes.gerarLembretes
 import dev.nario.manutencao.logica.montarPainel
@@ -21,12 +19,12 @@ import dev.nario.manutencao.ui.aplicarInsetsSistema
 import dev.nario.manutencao.ui.armazenamento
 import dev.nario.manutencao.ui.mostrarMensagem
 import dev.nario.manutencao.ui.tarefas.TarefaDetalheActivity
-import java.io.File
 import java.time.LocalDate
 
 class PainelActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityPainelBinding
+    private val fabricaCanais by lazy { CanalLembreteFactory(filesDir) }
     private val adapter = PendenciaAdapter { pendencia ->
         val intent = Intent(this, TarefaDetalheActivity::class.java)
         intent.putExtra(TarefaDetalheActivity.EXTRA_TAREFA_ID, pendencia.tarefa.id)
@@ -65,20 +63,13 @@ class PainelActivity : AppCompatActivity() {
         return montarPainel(tarefas, bens, LocalDate.now())
     }
 
-    private fun canaisDeLembrete(): List<CanalLembrete> = listOf(
-        CanalConsole(),
-        CanalArquivoTexto(arquivoLembretes())
-    )
-
-    private fun arquivoLembretes(): File = File(filesDir, ARQUIVO_LEMBRETES)
-
     private fun gerarEEnviarLembretes() {
         val lembretes = gerarLembretes(carregarPainel())
         if (lembretes.isEmpty()) {
             mostrarMensagem(getString(R.string.nenhum_lembrete))
             return
         }
-        val canais = canaisDeLembrete()
+        val canais = fabricaCanais.criarCanais()
         enviarLembretes(lembretes, canais)
 
         val textoLembretes = lembretes.joinToString("\n\n") { it.textoCompleto() }
@@ -93,10 +84,10 @@ class PainelActivity : AppCompatActivity() {
     }
 
     private fun mostrarArquivoLembretes() {
-        val arquivo = arquivoLembretes()
+        val arquivo = fabricaCanais.arquivoLembretes
         val conteudo = if (arquivo.exists()) arquivo.readText() else ""
         AlertDialog.Builder(this)
-            .setTitle(ARQUIVO_LEMBRETES)
+            .setTitle(arquivo.name)
             .setMessage(conteudo.ifBlank { getString(R.string.arquivo_lembretes_vazio) })
             .setPositiveButton(android.R.string.ok, null)
             .setNeutralButton(R.string.limpar_arquivo) { _, _ ->
@@ -109,9 +100,5 @@ class PainelActivity : AppCompatActivity() {
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
-    }
-
-    companion object {
-        const val ARQUIVO_LEMBRETES = "lembretes.txt"
     }
 }

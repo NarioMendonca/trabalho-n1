@@ -72,4 +72,16 @@ class LembretesTest {
     fun `canal de console nao falha`() {
         CanalConsole().enviar(gerarLembretes(painel))
     }
+
+    @Test
+    fun `fabrica cria console e arquivo, e o arquivo fica onde o painel le`() {
+        val fabrica = CanalLembreteFactory(pasta.root)
+        val canais = fabrica.criarCanais()
+
+        assertEquals(listOf(CanalConsole::class, CanalArquivoTexto::class), canais.map { it::class })
+
+        canais.filterIsInstance<CanalArquivoTexto>().single().enviar(gerarLembretes(painel))
+        assertEquals(File(pasta.root, "lembretes.txt"), fabrica.arquivoLembretes)
+        assertTrue(fabrica.arquivoLembretes.readText().contains("Tarefa vencida"))
+    }
 }

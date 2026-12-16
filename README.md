@@ -9,6 +9,7 @@ Trabalho da disciplina de **Padrões de Projeto**. O app foi construído primeir
 | Padrão | Onde | Problema que resolve |
 |---|---|---|
 | **Strategy** | `logica/OrdenacaoStrategy.kt` (`OrdenacaoStrategy`, `OrdenacaoPorDistanciaStrategy`, `OrdenacaoPorNotaStrategy`), usado por `buscarPrestadores` | A busca (RF08) escolhia a ordenação com um `enum` e um `when`, e cada critério novo obrigava a mexer na função de busca. Agora a tela escolhe o algoritmo, e um critério novo é só mais uma implementação. |
+| **Factory** | `logica/lembretes/CanalLembreteFactory.kt`, usado por `PainelActivity` | O painel (RF05) instanciava as classes concretas dos canais e montava o caminho de `lembretes.txt`, que o botão "Ver arquivo" também usava. Agora a tela só conhece a interface `CanalLembrete`, e os canais e o arquivo são definidos num só lugar. |
 
 ## Tecnologias
 
@@ -46,7 +47,7 @@ app/src/main/java/dev/nario/manutencao/
 ├── data/         ArmazenamentoJson + um repositório por arquivo JSON
 ├── logica/       regras sem dependência de tela: painel, lembretes, Haversine, busca, contato,
 │                 OrdenacaoStrategy
-│   └── lembretes/  Lembrete, CanalLembrete, CanalConsole, CanalArquivoTexto
+│   └── lembretes/  Lembrete, CanalLembrete, CanalConsole, CanalArquivoTexto, CanalLembreteFactory
 └── ui/           Activities e adapters
     ├── MainActivity      menu inicial
     ├── bens/             lista, cadastro e detalhe do bem
@@ -67,7 +68,7 @@ app/src/test/     testes JUnit
 | RF02 | Tarefas com periodicidade por tempo, por km ou por ambos | `model/TarefaManutencao.kt`, `data/TarefaRepositorio.kt`, `ui/tarefas/CadastroTarefaActivity.kt` |
 | RF03 | Registro de manutenção realizada e recálculo do vencimento | `model/ManutencaoRealizada.kt`, `ui/tarefas/RegistrarManutencaoActivity.kt`, `TarefaManutencao.comNovaRealizacao` |
 | RF04 | Painel ordenado por urgência (VENCIDA, PRÓXIMA, EM DIA) | `logica/PainelPendencias.kt`, `ui/painel/PainelActivity.kt` |
-| RF05 | Lembretes por 2 canais: console (Logcat) e arquivo de texto | `logica/lembretes/*`, `PainelActivity.canaisDeLembrete()` |
+| RF05 | Lembretes por 2 canais: console (Logcat) e arquivo de texto | `logica/lembretes/*` (canais criados em `CanalLembreteFactory`), `ui/painel/PainelActivity.kt` |
 | RF06 | Cadastro de prestadores | `model/Prestador.kt`, `data/PrestadorRepositorio.kt`, `ui/prestadores/CadastroPrestadorActivity.kt` |
 | RF07 | Prestadores próximos a um ponto (Haversine), contato por telefone ou WhatsApp e mapa simulado | `logica/Geo.kt`, `logica/Contato.kt`, `ui/prestadores/BuscaPrestadoresActivity.kt`, `MapaSimuladoView.kt` |
 | RF08 | Busca com filtros combinados e ordenação por distância ou nota | `logica/BuscaPrestadores.kt`, `logica/OrdenacaoStrategy.kt` |
@@ -84,7 +85,7 @@ Cada RF foi registrado em um commit próprio (`git log --oneline`).
   - **PRÓXIMA:** faltam até 30 dias ou até 500 km.
   - **EM DIA:** o restante.
 - **Km do carro:** se a manutenção registrada informa um km maior que o atual, o km do carro é atualizado.
-- **Lembretes:** só as tarefas VENCIDAS e PRÓXIMAS geram lembrete. Para criar um canal novo, basta implementar `CanalLembrete` e incluí-lo na lista do painel. O código das tarefas não muda.
+- **Lembretes:** só as tarefas VENCIDAS e PRÓXIMAS geram lembrete. Para criar um canal novo, basta implementar `CanalLembrete` e incluí-lo em `CanalLembreteFactory`. O código das tarefas e do painel não muda.
 - **WhatsApp:** o link é `https://wa.me/<número>`, com o código do país 55 incluído quando ele não estiver no número.
 
 ## Arquivos de dados
